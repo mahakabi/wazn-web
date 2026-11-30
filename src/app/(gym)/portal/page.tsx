@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { Card } from '@/components/ui/card';
-import { getOverview } from '@/features/portal/api/portal-api';
+import { getOverview, getPosts } from '@/features/portal/api/portal-api';
+import type { PortalOverview } from '@/features/portal/api/portal-types';
+import { REELS_ENABLED } from '@/lib/features';
 import { BookingsTable } from '@/features/portal/components/bookings-table';
 import { DailyChart } from '@/features/portal/components/daily-chart';
 import { PageHeader } from '@/features/portal/components/page-header';
@@ -16,11 +18,29 @@ import { getDictionary } from '@/lib/i18n/get-dictionary';
 import { format } from '@/lib/i18n/locale';
 import { mediaUrl } from '@/lib/media-url';
 
+/** The most-viewed posts. While reels are off, the most-viewed photos instead. */
+async function topPosts(overview: PortalOverview): Promise<PortalOverview['topPosts']> {
+  if (REELS_ENABLED) return overview.topPosts;
+  const posts = await getPosts().catch(() => []);
+  return posts
+    .filter((post) => post.type === 'PHOTO')
+    .sort((a, b) => b.views - a.views)
+    .slice(0, overview.topPosts.length || 3)
+    .map((post) => ({
+      id: post.id,
+      type: post.type,
+      previewUrl: post.thumbnailUrl ?? post.mediaUrl,
+      captionEn: post.captionEn,
+      views: post.views,
+    }));
+}
+
 export default async function OverviewPage() {
   const context = await requirePermission('VIEW_OVERVIEW');
   const [{ t, locale }, overview] = await Promise.all([getDictionary(), getOverview()]);
   const o = t.portal.overview;
   const days = overview.daily.map((point) => point.day);
+  const top = await topPosts(overview);
 
   return (
     <>
@@ -100,11 +120,11 @@ export default async function OverviewPage() {
       <div className="mt-6 grid gap-6 xl:grid-cols-[1fr_2fr]">
         <Card className="p-6">
           <h2 className="text-sm font-semibold">{o.topPosts}</h2>
-          {overview.topPosts.length === 0 ? (
+          {top.length === 0 ? (
             <p className="mt-4 text-sm text-ink-3">{t.portal.posts.empty}</p>
           ) : (
             <ol className="mt-4 grid grid-cols-3 gap-3">
-              {overview.topPosts.map((post) => (
+              {top.map((post) => (
                 <li key={post.id}>
                   <div className="aspect-[9/16] overflow-hidden rounded-md bg-obsidian">
                     {/* eslint-disable-next-line @next/next/no-img-element -- media is served by the API host */}

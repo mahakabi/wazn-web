@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Avatar, avatarColor, tint } from '@/components/ui/avatar';
 import { notFound } from 'next/navigation';
 import { getBranch, getGym, getGymPhotos, getGymPosts } from '@/features/member/api/member-api';
+import { REELS_ENABLED, visiblePosts } from '@/lib/features';
 import { PlanCard } from '@/features/member/components/plan-card';
 import { PostTile } from '@/features/member/components/post-tile';
 import { ViewBeacon } from '@/features/member/components/view-beacon';
@@ -45,7 +46,7 @@ export default async function GymPage({
   const branchId = gym.branches.find((b) => b.id === requested)?.id ?? gym.branches[0]?.id;
   const [branch, posts, photos] = await Promise.all([
     branchId ? getBranch(branchId) : Promise.resolve(null),
-    getGymPosts(gymId),
+    getGymPosts(gymId).then(visiblePosts),
     getGymPhotos(gymId, branchId ?? null),
   ]);
   const address = gym.branches.find((item) => item.id === branchId)?.address ?? null;
@@ -86,7 +87,7 @@ export default async function GymPage({
             <h1 className="text-2xl font-bold sm:text-3xl">{name}</h1>
             <p className="num text-sm text-ink-2">
               {format(g.followers, { count: gym.followerCount })} ·{' '}
-              {format(g.posts, { count: gym.postCount })}
+              {format(g.posts, { count: REELS_ENABLED ? gym.postCount : posts.length })}
               {gym.instagram ? (
                 <>
                   {' · '}

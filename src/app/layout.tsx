@@ -5,17 +5,25 @@ import '@fontsource/ibm-plex-sans-arabic/600.css';
 import '@fontsource/ibm-plex-sans-arabic/700.css';
 import './globals.css';
 import { type Metadata, type Viewport } from 'next';
+import { headers } from 'next/headers';
 import { type ReactNode } from 'react';
 import { getDictionary } from '@/lib/i18n/get-dictionary';
 import { directionOf } from '@/lib/i18n/locale';
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getDictionary();
+  // Link previews (WhatsApp, Slack…) need absolute image URLs: build them from the host the
+  // request came in on, so they're right on any domain without extra settings.
+  const h = await headers();
+  const host = h.get('x-forwarded-host') ?? h.get('host') ?? 'localhost:4000';
+  const proto = h.get('x-forwarded-proto') ?? (host.startsWith('localhost') ? 'http' : 'https');
   return {
+    metadataBase: new URL(`${proto.split(',')[0]}://${host.split(',')[0]}`),
     title: { default: t.meta.title, template: '%s · Wazn' },
     description: t.meta.description,
     icons: { icon: '/icon.svg', apple: '/apple-touch-icon.png' },
     openGraph: { title: t.meta.title, description: t.meta.description, siteName: 'Wazn' },
+    twitter: { card: 'summary_large_image' },
   };
 }
 

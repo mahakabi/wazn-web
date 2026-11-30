@@ -1,6 +1,7 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
+import { REELS_ENABLED } from '@/lib/features';
 import { type FormEvent, useRef, useState, useTransition } from 'react';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
@@ -30,7 +31,7 @@ export function PostsManager({
   const p = t.portal.posts;
   const router = useRouter();
   const form = useRef<HTMLFormElement>(null);
-  const [kind, setKind] = useState<PostKind>('REEL');
+  const [kind, setKind] = useState<PostKind>(REELS_ENABLED ? 'REEL' : 'PHOTO');
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [message, setMessage] = useState<{ tone: 'error' | 'success'; text: string } | null>(null);
@@ -88,27 +89,29 @@ export function PostsManager({
       <Card className="h-fit p-6 xl:sticky xl:top-8">
         <h2 className="text-lg font-semibold">{p.new}</h2>
         <form ref={form} onSubmit={publish} className="mt-5 flex flex-col gap-5">
-          <div
-            role="radiogroup"
-            aria-label={p.new}
-            className="grid grid-cols-2 gap-1 rounded-md bg-raised p-1"
-          >
-            {(['REEL', 'PHOTO'] as const).map((option) => (
-              <button
-                key={option}
-                type="button"
-                role="radio"
-                aria-checked={kind === option}
-                onClick={() => {
-                  setKind(option);
-                  pick(undefined);
-                }}
-                className={`rounded-sm py-2 text-sm font-medium transition ${kind === option ? 'bg-surface text-ink shadow-sm' : 'text-ink-2'}`}
-              >
-                {option === 'REEL' ? p.reel : p.photo}
-              </button>
-            ))}
-          </div>
+          {REELS_ENABLED ? (
+            <div
+              role="radiogroup"
+              aria-label={p.new}
+              className="grid grid-cols-2 gap-1 rounded-md bg-raised p-1"
+            >
+              {(['REEL', 'PHOTO'] as const).map((option) => (
+                <button
+                  key={option}
+                  type="button"
+                  role="radio"
+                  aria-checked={kind === option}
+                  onClick={() => {
+                    setKind(option);
+                    pick(undefined);
+                  }}
+                  className={`rounded-sm py-2 text-sm font-medium transition ${kind === option ? 'bg-surface text-ink shadow-sm' : 'text-ink-2'}`}
+                >
+                  {option === 'REEL' ? p.reel : p.photo}
+                </button>
+              ))}
+            </div>
+          ) : null}
 
           <Field
             label={p.file}
