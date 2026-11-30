@@ -1,0 +1,144 @@
+@import 'tailwindcss';
+
+/* Wazn design tokens (light is the default theme). */
+@theme {
+  --color-canvas: #f4f7f5;
+  --color-surface: #ffffff;
+  --color-raised: #eef3f0;
+  --color-line: #dce4e0;
+  --color-ink: #0c1412;
+  --color-ink-2: #4f625a;
+  --color-ink-3: #5e7068;
+  --color-brand-text: #0b7a58;
+  --color-mint: #3df2b0;
+  --color-mint-600: #0e9f72;
+  --color-mint-soft: #e3fbf2;
+  --color-obsidian: #0c1412;
+  --color-obsidian-2: #121a17;
+  --color-obsidian-3: #1c2622;
+  --color-on-dark: #f2f5f3;
+  --color-on-dark-2: #a9bab3;
+  --color-warning: #8a5a00;
+  --color-warning-soft: #fdf3e1;
+  --color-danger: #c62f39;
+  --color-danger-soft: #fdecee;
+
+  --font-sans: 'DM Sans Variable', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: 'IBM Plex Sans Arabic', 'DM Sans Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --shadow-card: 0 1px 2px rgb(12 20 18 / 0.04), 0 8px 24px -12px rgb(12 20 18 / 0.12);
+  --shadow-float: 0 24px 60px -20px rgb(12 20 18 / 0.35);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Arabic UI uses IBM Plex Sans Arabic; numbers and prices stay in DM Sans. */
+html[lang='ar'] body {
+  font-family: var(--font-arabic);
+}
+
+.num {
+  font-family: 'DM Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-mint-600);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* AI discovery live feed */
+@keyframes feed-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.feed-in {
+  animation: feed-in 0.35s ease-out both;
+}
+@keyframes scan {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+.scan-bar {
+  animation: scan 1.6s ease-in-out infinite;
+}
+
+/* Tables become one card per row below `xl` (labels come from StackedTable). */
+@media (max-width: 1279.98px) {
+  .stacked-table table {
+    min-width: 0 !important;
+  }
+  .stacked-table thead {
+    display: none;
+  }
+  .stacked-table tbody,
+  .stacked-table tr,
+  .stacked-table td {
+    display: block;
+    width: 100%;
+  }
+  .stacked-table tbody > tr {
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .stacked-table tbody > tr:last-child {
+    border-bottom: 0;
+  }
+  .stacked-table td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.375rem 0 !important;
+    text-align: end !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+  .stacked-table td::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    max-width: 45%;
+    color: var(--color-ink-2);
+    font-weight: 500;
+    text-align: start;
+  }
+  .stacked-table td[data-label='']::before {
+    display: none;
+  }
+  .stacked-table td[data-label=''] {
+    justify-content: flex-end;
+  }
+}
