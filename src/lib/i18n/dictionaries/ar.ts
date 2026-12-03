@@ -477,6 +477,7 @@ export const ar: Dictionary = {
       plans: 'الباقات',
       about: 'عن النادي',
       reels: 'المنشورات',
+      postCta: 'شوف الباقات واحجز',
       closePost: 'إغلاق',
       noPosts: 'ما فيه منشورات للحين.',
       book: 'احجز',

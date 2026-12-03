@@ -6,6 +6,7 @@ import { type FormEvent, useRef, useState, useTransition } from 'react';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { PhotoViewer } from '@/components/ui/photo-viewer';
 import { Field, Input } from '@/components/ui/field';
 import { type Dictionary } from '@/lib/i18n/dictionaries/en';
 import { errorMessage } from '@/lib/i18n/error-message';
@@ -36,6 +37,7 @@ export function PostsManager({
   const [preview, setPreview] = useState<string | null>(null);
   const [message, setMessage] = useState<{ tone: 'error' | 'success'; text: string } | null>(null);
   const [pending, startTransition] = useTransition();
+  const [viewing, setViewing] = useState<GymPost | null>(null);
 
   const pick = (picked: File | undefined) => {
     if (preview) URL.revokeObjectURL(preview);
@@ -176,17 +178,24 @@ export function PostsManager({
                   className="group overflow-hidden rounded-lg border border-line bg-surface"
                 >
                   <div className="relative aspect-[9/16] bg-obsidian">
-                    {/* eslint-disable-next-line @next/next/no-img-element -- media is served by the API host */}
-                    <img
-                      src={mediaUrl(post.thumbnailUrl ?? post.mediaUrl)}
-                      alt={caption ?? ''}
-                      className="h-full w-full object-cover"
-                      loading="lazy"
-                    />
-                    <span className="absolute start-2 top-2 rounded-full bg-black/60 px-2 py-0.5 text-[11px] font-semibold text-white">
+                    <button
+                      type="button"
+                      onClick={() => setViewing(post)}
+                      className="block h-full w-full"
+                      aria-label={caption ?? p.photoBadge}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element -- media is served by the API host */}
+                      <img
+                        src={mediaUrl(post.thumbnailUrl ?? post.mediaUrl)}
+                        alt=""
+                        className="h-full w-full object-cover"
+                        loading="lazy"
+                      />
+                    </button>
+                    <span className="pointer-events-none absolute start-2 top-2 rounded-full bg-black/60 px-2 py-0.5 text-[11px] font-semibold text-white">
                       {post.type === 'REEL' ? `▶ ${p.reelBadge}` : p.photoBadge}
                     </span>
-                    <span className="num absolute bottom-2 start-2 rounded-full bg-black/60 px-2 py-0.5 text-[11px] font-semibold text-white">
+                    <span className="num pointer-events-none absolute bottom-2 start-2 rounded-full bg-black/60 px-2 py-0.5 text-[11px] font-semibold text-white">
                       {format(p.views, { count: formatCompact(post.views) })}
                     </span>
                   </div>
@@ -212,6 +221,20 @@ export function PostsManager({
           </ul>
         )}
       </section>
+      {viewing ? (
+        <PhotoViewer
+          open
+          onClose={() => setViewing(null)}
+          src={mediaUrl(viewing.thumbnailUrl ?? viewing.mediaUrl)}
+          caption={
+            (locale === 'ar' ? viewing.captionAr : viewing.captionEn) ??
+            viewing.captionEn ??
+            viewing.captionAr ??
+            ''
+          }
+          closeLabel={t.member.gym.closePost}
+        />
+      ) : null}
     </div>
   );
 }

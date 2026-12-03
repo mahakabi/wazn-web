@@ -484,6 +484,7 @@ export const en = {
       plans: 'Plans',
       about: 'About',
       reels: 'Posts',
+      postCta: 'See plans and book',
       closePost: 'Close',
       noPosts: 'No posts yet.',
       book: 'Book',

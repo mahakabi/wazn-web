@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { buttonClass } from '@/components/ui/button';
+import { PhotoViewer } from '@/components/ui/photo-viewer';
 import { mediaUrl } from '@/lib/media-url';
 import { type GymPost } from '../api/member-types';
 
@@ -24,15 +26,17 @@ export function PostTile({
   post,
   caption,
   closeLabel,
+  ctaLabel,
 }: {
   readonly gymId: string;
   readonly post: GymPost;
   readonly caption: string;
   readonly closeLabel: string;
+  readonly ctaLabel: string;
 }) {
   const [playing, setPlaying] = useState(false);
   const preview = useRef<HTMLVideoElement>(null);
-  const viewer = useRef<HTMLDialogElement>(null);
+  const [viewing, setViewing] = useState(false);
   const counted = useRef(false);
   const isReel = post.type === 'REEL';
   const poster = mediaUrl(post.thumbnailUrl ?? (post.type === 'PHOTO' ? post.mediaUrl : null));
@@ -81,7 +85,7 @@ export function PostTile({
         onClick={() => {
           countView(gymId, post.id, counted);
           if (isReel) setPlaying(true);
-          else viewer.current?.showModal();
+          else setViewing(true);
         }}
         onMouseEnter={start}
         onMouseLeave={stop}
@@ -121,41 +125,23 @@ export function PostTile({
         ) : null}
       </button>
       {!isReel && poster ? (
-        <dialog
-          ref={viewer}
-          className="m-auto max-h-[92vh] max-w-[min(92vw,28rem)] overflow-hidden rounded-xl bg-surface p-0 backdrop:bg-black/70"
-          // A click on the dimmed backdrop (the dialog itself, outside its content) closes it.
-          onClick={(event) => {
-            if (event.target === event.currentTarget) viewer.current?.close();
-          }}
-        >
-          <div className="relative">
-            {/* eslint-disable-next-line @next/next/no-img-element -- gym media is served through /media */}
-            <img
-              src={poster}
-              alt={caption}
-              className="max-h-[78vh] w-full object-contain bg-obsidian"
-            />
-            <button
-              type="button"
-              onClick={() => viewer.current?.close()}
-              className="absolute end-2 top-2 flex h-9 w-9 items-center justify-center rounded-full bg-black/60 text-white"
-              aria-label={closeLabel}
+        <PhotoViewer
+          open={viewing}
+          onClose={() => setViewing(false)}
+          src={poster}
+          caption={caption}
+          closeLabel={closeLabel}
+          action={
+            // The call to action: on to this gym's plans, just above on the same page.
+            <a
+              href="#plans"
+              onClick={() => setViewing(false)}
+              className={buttonClass('primary', 'md', 'w-full')}
             >
-              <svg
-                viewBox="0 0 24 24"
-                className="h-5 w-5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                aria-hidden="true"
-              >
-                <path d="M6 6l12 12M18 6 6 18" />
-              </svg>
-            </button>
-          </div>
-          {caption ? <p className="px-4 py-3 text-sm">{caption}</p> : null}
-        </dialog>
+              {ctaLabel}
+            </a>
+          }
+        />
       ) : null}
     </>
   );
