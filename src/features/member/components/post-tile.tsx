@@ -1,8 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { buttonClass } from '@/components/ui/button';
-import { PhotoViewer } from '@/components/ui/photo-viewer';
+import { ExpandBadge, PhotoViewer } from '@/components/ui/photo-viewer';
 import { mediaUrl } from '@/lib/media-url';
 import { type GymPost } from '../api/member-types';
 
@@ -26,13 +25,11 @@ export function PostTile({
   post,
   caption,
   closeLabel,
-  ctaLabel,
 }: {
   readonly gymId: string;
   readonly post: GymPost;
   readonly caption: string;
   readonly closeLabel: string;
-  readonly ctaLabel: string;
 }) {
   const [playing, setPlaying] = useState(false);
   const preview = useRef<HTMLVideoElement>(null);
@@ -91,7 +88,7 @@ export function PostTile({
         onMouseLeave={stop}
         onFocus={start}
         onBlur={stop}
-        className="group relative block aspect-[9/16] w-full overflow-hidden rounded-lg bg-raised text-start"
+        className="group relative block aspect-[9/16] w-full cursor-pointer overflow-hidden rounded-lg bg-raised text-start focus-visible:outline-2 focus-visible:outline-offset-2"
         aria-label={caption || post.type}
       >
         {isReel && video ? (
@@ -108,8 +105,14 @@ export function PostTile({
           />
         ) : poster ? (
           // eslint-disable-next-line @next/next/no-img-element -- gym media is served through /media
-          <img src={poster} alt="" className="h-full w-full object-cover" loading="lazy" />
+          <img
+            src={poster}
+            alt=""
+            className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+            loading="lazy"
+          />
         ) : null}
+        {!isReel && poster ? <ExpandBadge /> : null}
         {isReel ? (
           // A small see-through badge in the corner, so the reel's own text stays readable.
           <span className="absolute end-2 top-2 flex h-7 w-7 items-center justify-center rounded-full text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)] transition group-hover:scale-110">
@@ -131,16 +134,6 @@ export function PostTile({
           src={poster}
           caption={caption}
           closeLabel={closeLabel}
-          action={
-            // The call to action: on to this gym's plans, just above on the same page.
-            <a
-              href="#plans"
-              onClick={() => setViewing(false)}
-              className={buttonClass('primary', 'md', 'w-full')}
-            >
-              {ctaLabel}
-            </a>
-          }
         />
       ) : null}
     </>

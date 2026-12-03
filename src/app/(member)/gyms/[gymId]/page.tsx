@@ -216,7 +216,6 @@ export default async function GymPage({
                   gymId={gym.id}
                   post={post}
                   closeLabel={g.closePost}
-                  ctaLabel={g.postCta}
                   caption={(locale === 'ar' ? post.captionAr : post.captionEn) ?? ''}
                 />
               ))}

@@ -3,7 +3,7 @@
 import { type ReactNode, useEffect, useRef } from 'react';
 
 /**
- * A photo shown full size over the page, with its caption and an optional call to action.
+ * A photo shown full size over the page, with its caption.
  * Closes with the ✕ button, Esc, or a click on the dimmed backdrop.
  */
 export function PhotoViewer({
@@ -68,5 +68,28 @@ export function PhotoViewer({
         </div>
       ) : null}
     </dialog>
+  );
+}
+
+/**
+ * Corner badge on a photo tile that says "tap to open full size": an expand icon on a dark chip,
+ * always shown (touch screens have no hover), growing a little on hover.
+ */
+export function ExpandBadge() {
+  return (
+    <span className="pointer-events-none absolute end-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-black/55 text-white transition group-hover:scale-110 group-hover:bg-black/75">
+      <svg
+        viewBox="0 0 24 24"
+        className="h-4 w-4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+      </svg>
+    </span>
   );
 }

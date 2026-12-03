@@ -6,7 +6,7 @@ import { type FormEvent, useRef, useState, useTransition } from 'react';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { PhotoViewer } from '@/components/ui/photo-viewer';
+import { ExpandBadge, PhotoViewer } from '@/components/ui/photo-viewer';
 import { Field, Input } from '@/components/ui/field';
 import { type Dictionary } from '@/lib/i18n/dictionaries/en';
 import { errorMessage } from '@/lib/i18n/error-message';
@@ -181,17 +181,18 @@ export function PostsManager({
                     <button
                       type="button"
                       onClick={() => setViewing(post)}
-                      className="block h-full w-full"
+                      className="block h-full w-full cursor-pointer overflow-hidden"
                       aria-label={caption ?? p.photoBadge}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element -- media is served by the API host */}
                       <img
                         src={mediaUrl(post.thumbnailUrl ?? post.mediaUrl)}
                         alt=""
-                        className="h-full w-full object-cover"
+                        className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                         loading="lazy"
                       />
                     </button>
+                    <ExpandBadge />
                     <span className="pointer-events-none absolute start-2 top-2 rounded-full bg-black/60 px-2 py-0.5 text-[11px] font-semibold text-white">
                       {post.type === 'REEL' ? `▶ ${p.reelBadge}` : p.photoBadge}
                     </span>
