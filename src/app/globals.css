@@ -142,3 +142,9 @@ html[lang='ar'] body {
     justify-content: flex-end;
   }
 }
+
+/* Explore map: the filter toolbar sits on top, so the zoom buttons go to the bottom corner. */
+.map-zoom-bottom .leaflet-top.leaflet-left {
+  top: auto;
+  bottom: 1.5rem;
+}

@@ -189,7 +189,7 @@ export default async function ExplorePage({
     return (
       <main className="relative h-[calc(100dvh-4rem)] w-full">
         <h1 className="sr-only">{e.title}</h1>
-        <div className="absolute inset-0">
+        <div className="map-zoom-bottom absolute inset-0">
           <MapSlot center={center} zoom={near ? 13 : 11} pins={pins} />
         </div>
         <div className="pointer-events-none absolute inset-x-0 top-0 z-[1000] p-3 sm:p-4">

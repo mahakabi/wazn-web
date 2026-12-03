@@ -187,7 +187,7 @@ export const en = {
     resendIn: 'Resend in {seconds}s',
     notStaff:
       'This account is not linked to a gym. Ask your gym owner to add you, or contact Wazn.',
-    back: 'Back to wazn.sa',
+    back: 'Back to Wazn',
   },
   portal: {
     nav: {

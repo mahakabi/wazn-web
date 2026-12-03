@@ -51,7 +51,7 @@ export function BrowserMockup({ locale }: { readonly locale: Locale }) {
           <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
         </div>
         <div className="flex-1 truncate rounded-md bg-white/10 px-3 py-1 text-[11px] text-on-dark-2">
-          wazn.sa/gyms
+          /gyms
         </div>
       </div>
       {/* Page */}

@@ -181,7 +181,7 @@ export const ar: Dictionary = {
     resend: 'أعد إرسال الرمز',
     resendIn: 'إعادة الإرسال بعد {seconds} ث',
     notStaff: 'هذا الحساب غير مرتبط بأي نادي. اطلب من مالك النادي يضيفك، أو تواصل مع وزن.',
-    back: 'الرجوع لـ wazn.sa',
+    back: 'الرجوع لوزن',
   },
   portal: {
     nav: {
