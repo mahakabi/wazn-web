@@ -1,5 +1,6 @@
 import { type NextRequest, NextResponse } from 'next/server';
 import { confirmHostedPayment } from '@/features/member/api/member-actions';
+import { publicOrigin } from '@/lib/public-origin';
 
 /**
  * Moyasar sends the member back here with ?id=<payment>&status=…&message=….
@@ -13,11 +14,12 @@ export async function GET(
   const query = request.nextUrl.searchParams;
   const paymentId = query.get('id');
   const base = `/bookings/${encodeURIComponent(bookingId)}`;
+  const origin = publicOrigin(request);
 
   if (paymentId !== null && paymentId !== '') {
     const result = await confirmHostedPayment(bookingId, paymentId);
-    if (result.ok) return NextResponse.redirect(new URL(base, request.url), 303);
-    const failed = new URL(`${base}/pay/failed`, request.url);
+    if (result.ok) return NextResponse.redirect(new URL(base, origin), 303);
+    const failed = new URL(`${base}/pay/failed`, origin);
     failed.searchParams.set('code', result.code);
     // Moyasar's own message only explains an unpaid payment ("APPROVED" would mislead here).
     const message = query.get('message');
@@ -26,5 +28,5 @@ export async function GET(
     }
     return NextResponse.redirect(failed, 303);
   }
-  return NextResponse.redirect(new URL(`${base}/pay/failed`, request.url), 303);
+  return NextResponse.redirect(new URL(`${base}/pay/failed`, origin), 303);
 }

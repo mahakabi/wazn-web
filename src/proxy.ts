@@ -2,6 +2,7 @@ import { type NextRequest, NextResponse } from 'next/server';
 import { ACCESS_COOKIE, REFRESH_COOKIE, sessionCookies } from '@/lib/session/cookies';
 import { needsRefresh } from '@/lib/session/jwt';
 import { refreshSession } from '@/lib/session/refresh';
+import { publicOrigin } from '@/lib/public-origin';
 
 const API_URL = process.env.API_URL ?? 'http://localhost:3000';
 
@@ -16,7 +17,7 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
   const refreshToken = request.cookies.get(REFRESH_COOKIE)?.value;
   const tokens = refreshToken === undefined ? null : await refreshSession(API_URL, refreshToken);
   if (tokens === null) {
-    const login = new URL('/login', request.url);
+    const login = new URL('/login', publicOrigin(request));
     login.searchParams.set('from', request.nextUrl.pathname + request.nextUrl.search);
     const redirect = NextResponse.redirect(login);
     redirect.cookies.delete(ACCESS_COOKIE);

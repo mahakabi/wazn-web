@@ -42,9 +42,12 @@ export function PlanCard({
   return (
     <article className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-5">
       <div className="flex items-start justify-between gap-3">
-        <h3 className="text-lg font-semibold">{monthsLabel(t, plan.months)}</h3>
+        <h3 className="whitespace-nowrap text-lg font-semibold">{monthsLabel(t, plan.months)}</h3>
         {plan.offer ? (
-          <span className="rounded-full bg-obsidian px-2.5 py-1 text-xs font-semibold text-on-dark">
+          <span
+            className="max-w-[60%] truncate whitespace-nowrap rounded-full bg-obsidian px-2.5 py-1 text-xs font-semibold text-on-dark"
+            title={plan.offer.title}
+          >
             {plan.offer.title}
           </span>
         ) : null}
