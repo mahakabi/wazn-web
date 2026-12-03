@@ -484,6 +484,7 @@ export const en = {
       plans: 'Plans',
       about: 'About',
       reels: 'Posts',
+      closePost: 'Close',
       noPosts: 'No posts yet.',
       book: 'Book',
       notBookable: 'This gym isn’t taking bookings on Wazn yet. Prices are shown for comparison.',
@@ -544,7 +545,8 @@ export const en = {
       sandbox: 'Moyasar test mode: no real money moves. Use a Moyasar test card.',
       formFailed: 'The payment form did not load. Check your connection and reload the page.',
       notCompleted: 'Payment not completed',
-      notCompletedBody: 'Nothing was charged for this booking. Try again before the price hold ends.',
+      notCompletedBody:
+        'Nothing was charged for this booking. Try again before the price hold ends.',
       tryAgain: 'Back to payment',
       summary: 'Order summary',
       payment: 'Payment',
@@ -553,7 +555,8 @@ export const en = {
       title: 'Your booking',
       code: 'Show this at the front desk',
       atTheDesk: 'At the front desk, just say your mobile number',
-      atTheDeskBody: 'The desk finds your paid booking by the number you booked with. Nothing to show, nothing to pay.',
+      atTheDeskBody:
+        'The desk finds your paid booking by the number you booked with. Nothing to show, nothing to pay.',
       reference: 'Booking number',
       copy: 'Copy code',
       copied: 'Copied',

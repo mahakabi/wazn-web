@@ -213,7 +213,9 @@ export default async function GymPage({
               {posts.map((post) => (
                 <PostTile
                   key={post.id}
+                  gymId={gym.id}
                   post={post}
+                  closeLabel={g.closePost}
                   caption={(locale === 'ar' ? post.captionAr : post.captionEn) ?? ''}
                 />
               ))}
